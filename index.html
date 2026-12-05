@@ -4,10 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jaspher Ikan Samarista | Portfolio</title>
+    <meta name="description" content="Portfolio of Jaspher Ikan Samarista, an aspiring IT professional building responsive web apps and IoT systems with HTML, CSS, JavaScript, MySQL and Arduino.">
+    <meta property="og:title" content="Jaspher Ikan Samarista | Portfolio">
+    <meta property="og:description" content="Web apps and IoT projects built with HTML, CSS, JavaScript, MySQL and Arduino.">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div id="progress"></div>
 
     <!-- Custom Mouse Cursor -->
     <div id="mouse-circle"></div>
@@ -33,6 +39,7 @@
         <div>
             <a href="#home">HOME</a>
             <a href="#projects">PROJECTS</a>
+            <a href="#build">PROCESS</a>
             <a href="#map">JOURNEY</a>
             <a href="#contact">CONTACT</a>
         </div>
@@ -55,6 +62,7 @@
                 </div>
                 <h1 class="scroll-animate-left">Jaspher Ikan<br> Samarista</h1>
                 <div class="typewriter" id="type-text"></div>
+                <div class="cta scroll-animate"><a class="btn" href="#projects">View projects</a><a class="btn ghost" href="#contact">Contact me</a></div>
                 
                 <div class="glass-card about-box scroll-animate">
                     <h3 style="font-size: 0.8rem; letter-spacing: 3px; margin-bottom: 10px; color: var(--primary);">> ABOUT_ME</h3>
@@ -69,12 +77,12 @@
                 <div class="profile-card" id="profileCard">
                     <!-- Front: myprofile1.jpg -->
                     <div class="face front">
-                        <img src="myprofle1.jpg" alt="Jaspher Profile Front">
+                        <img src="profile-front.jpg" alt="Jaspher Profile Front">
                     </div>
                     
-                    <!-- Back: myprofile2.jpg -->
+                    <!-- Back: profile-back.jpg -->
                     <div class="face back">
-                        <img src="myprofile2.jpg" alt="Jaspher Profile Back">
+                        <img src="profile-back.jpg" alt="Jaspher Profile Back">
                     </div>
                 </div>
                 <div class="profile-instruction">Click profile to flip</div>
@@ -83,18 +91,16 @@
 
         <div style="overflow: hidden; margin: 50px 0;">
             <div class="tech-track loop-left scroll-animate" id="t1">
-                <div class="tech-item">HARDWARE_IOT</div><div class="tech-item">C++_ADVANCED</div><div class="tech-item">REACT_JS</div>
-                <div class="tech-item">SYSTEM_DESIGN</div><div class="tech-item">NODE_JS</div><div class="tech-item">PYTHON_AI</div>
+                <div class="tech-item">HTML5</div><div class="tech-item">CSS3</div><div class="tech-item">JAVASCRIPT</div><div class="tech-item">MYSQL</div><div class="tech-item">ARDUINO</div><div class="tech-item">C++</div>
             </div>
             <div class="tech-track loop-right scroll-animate" id="t2">
-                <div class="tech-item">CYBER_SECURITY</div><div class="tech-item">SQL_ENGINE</div><div class="tech-item">UI_ARCHITECTURE</div>
-                <div class="tech-item">NEURAL_NETS</div><div class="tech-item">GITHUB_API</div><div class="tech-item">DOCKER_CORE</div>
+                <div class="tech-item">IOT_SYSTEMS</div><div class="tech-item">GITHUB</div><div class="tech-item">AI-ASSISTED_DEV</div><div class="tech-item">RESPONSIVE_UI</div><div class="tech-item">DEBUGGING</div><div class="tech-item">PROBLEM_SOLVING</div>
             </div>
         </div>
 
         <h2 class="section-title scroll-animate-left" id="projects">PROJECTS</h2>
         <div class="grid">
-            <div class="glass-card project-card scroll-animate">
+            <div class="glass-card project-card scroll-animate" data-project="0" role="button" tabindex="0">
                 <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Smart Medicine Dispenser" class="project-image">
                 <div class="project-content">
                     <h3 style="color: var(--primary);">Smart Medicine Dispenser</h3>
@@ -102,7 +108,7 @@
                     <div style="font-size: 0.7rem; border-top: 1px solid var(--border); padding-top: 10px;">TECH: Arduino, RTC, C++, Mobile App</div>
                 </div>
             </div>
-            <div class="glass-card project-card scroll-animate">
+            <div class="glass-card project-card scroll-animate" data-project="1" role="button" tabindex="0">
                 <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1738&q=80" alt="Inventory System" class="project-image">
                 <div class="project-content">
                     <h3 style="color: var(--primary);">Inventory System v2</h3>
@@ -110,7 +116,7 @@
                     <div style="font-size: 0.7rem; border-top: 1px solid var(--border); padding-top: 10px;">TECH: MySQL, Node.js, React, CSS</div>
                 </div>
             </div>
-            <div class="glass-card project-card scroll-animate">
+            <div class="glass-card project-card scroll-animate" data-project="2" role="button" tabindex="0">
                 <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1738&q=80" alt="Weather Monitoring System" class="project-image">
                 <div class="project-content">
                     <h3 style="color: var(--primary);">Weather Monitoring System</h3>
@@ -118,6 +124,14 @@
                     <div style="font-size: 0.7rem; border-top: 1px solid var(--border); padding-top: 10px;">TECH: IoT Sensors, Python, WebSocket, Chart.js</div>
                 </div>
             </div>
+        </div>
+
+        <h2 class="section-title scroll-animate-left" id="build">HOW I BUILD</h2>
+        <div class="steps">
+            <div class="glass-card step scroll-animate"><b>1</b><h4>Plan</h4><p>I define the problem and list the features before touching any code.</p></div>
+            <div class="glass-card step scroll-animate"><b>2</b><h4>Build with AI</h4><p>I use AI tools like Claude to scaffold and speed up the first version.</p></div>
+            <div class="glass-card step scroll-animate"><b>3</b><h4>Review and debug</h4><p>I read, test and fix the code. I only keep what I understand.</p></div>
+            <div class="glass-card step scroll-animate"><b>4</b><h4>Ship and improve</h4><p>I deploy it, collect feedback and iterate.</p></div>
         </div>
 
         <h2 class="section-title scroll-animate-left" id="map">IT PROGRESS MAP</h2>
@@ -167,9 +181,9 @@
             <div style="margin-top: 40px;">
                 <h3 style="margin-bottom: 20px; color: var(--primary);">Send me a message</h3>
                 <form id="contact-form" style="max-width: 500px; margin: 0 auto;">
-                    <input type="text" placeholder="Your Name" style="width: 100%; padding: 12px; margin-bottom: 15px; background: var(--glass); border: 1px solid var(--border); border-radius: 8px; color: var(--primary);">
-                    <input type="email" placeholder="Your Email" style="width: 100%; padding: 12px; margin-bottom: 15px; background: var(--glass); border: 1px solid var(--border); border-radius: 8px; color: var(--primary);">
-                    <textarea placeholder="Your Message" rows="4" style="width: 100%; padding: 12px; margin-bottom: 15px; background: var(--glass); border: 1px solid var(--border); border-radius: 8px; color: var(--primary);"></textarea>
+                    <input type="text" name="name" required aria-label="Your name" placeholder="Your Name" style="width: 100%; padding: 12px; margin-bottom: 15px; background: var(--glass); border: 1px solid var(--border); border-radius: 8px; color: var(--primary);">
+                    <input type="email" name="email" required aria-label="Your email" placeholder="Your Email" style="width: 100%; padding: 12px; margin-bottom: 15px; background: var(--glass); border: 1px solid var(--border); border-radius: 8px; color: var(--primary);">
+                    <textarea name="message" required aria-label="Your message" placeholder="Your Message" rows="4" style="width: 100%; padding: 12px; margin-bottom: 15px; background: var(--glass); border: 1px solid var(--border); border-radius: 8px; color: var(--primary);"></textarea>
                     <button type="submit" style="background: var(--glass); color: var(--primary); border: 1px solid var(--border); padding: 12px 30px; border-radius: 8px; font-weight: bold; cursor: none; transition: 0.3s; backdrop-filter: blur(10px);">Send Message</button>
                 </form>
             </div>
@@ -179,14 +193,15 @@
     <footer>
         <div class="footer-content">
             <div class="signature">JASPHER IKAN D. SAMARISTA</div>
-            <div class="copyright">© 2025 Portfolio. All rights reserved. Handcrafted with precision.</div>
+            <div class="copyright">© 2026 Portfolio. All rights reserved. Handcrafted with precision.</div>
             <div class="social-links">
                 <a href="https://www.instagram.com/ikan_delacruz/"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <!-- Add your LinkedIn: <a href="https://linkedin.com/in/YOUR-NAME"><i class="fab fa-linkedin"></i></a> -->
                 <a href="https://web.facebook.com/profile.php?id=61579131197248"><i class="fab fa-facebook"></i></a>
             </div>
         </div>
     </footer>
+    <div class="modal" id="projectModal" aria-hidden="true"><div class="modal-box glass-card" role="dialog" aria-modal="true" aria-labelledby="mTitle"><button class="modal-close" id="modalClose" aria-label="Close">&times;</button><h3 id="mTitle"></h3><p id="mDesc"></p><dl id="mList"></dl><div id="mLinks"></div></div></div>
     <script src="script.js"></script>
 </body>
 </html>
