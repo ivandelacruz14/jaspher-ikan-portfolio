@@ -1,3 +1,4 @@
+var starC=255;
       // CUSTOM MOUSE CURSOR
         const mouseCircle = document.getElementById('mouse-circle');
         const mouseDot = document.getElementById('mouse-dot');
@@ -135,7 +136,7 @@
             }
             
             draw() { 
-                ctx.fillStyle = `rgba(255, 255, 255, ${this.brightness})`; 
+                ctx.fillStyle = `rgba(${starC}, ${starC}, ${starC}, ${this.brightness})`; 
                 ctx.beginPath(); 
                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); 
                 ctx.fill(); 
@@ -158,7 +159,7 @@
                 for(let j = i + 1; j < stars.length; j++) {
                     let d = Math.sqrt((s.x - stars[j].x)**2 + (s.y - stars[j].y)**2);
                     if(d < 100) {
-                        ctx.strokeStyle = `rgba(255, 255, 255, ${0.1 - d/400})`;
+                        ctx.strokeStyle = `rgba(${starC}, ${starC}, ${starC}, ${0.1 - d/400})`;
                         ctx.lineWidth = 0.5; 
                         ctx.beginPath(); 
                         ctx.moveTo(s.x, s.y); 
@@ -184,7 +185,7 @@
         });
 
         //TYPEWRITER EFFECT
-        const roles = ["SYSTEM_ARCHITECT", "AI_DEVELOPER", "IOT_ENGINEER", "FULLSTACK_DEV"];
+        const roles = ["WEB_DEVELOPER", "IOT_BUILDER", "AI-ASSISTED_CODER", "ALWAYS_LEARNING"];
         let rI = 0, cI = 0, del = false;
         
         function type() {
@@ -328,7 +329,7 @@
         // FORM SUBMISSION
         document.getElementById('contact-form').addEventListener('submit', function(e) {
             e.preventDefault();
-            alert('Thank you for your message! I\'ll get back to you soon.');
+            const f = new FormData(this); location.href = 'mailto:jaspherikan1414@gmail.com?subject=' + encodeURIComponent('Portfolio message from ' + f.get('name')) + '&body=' + encodeURIComponent(f.get('message') + '\n\n' + f.get('name') + ' (' + f.get('email') + ')');
             this.reset();
         });
 
@@ -375,7 +376,6 @@
 
         //INITIALIZE
         window.addEventListener('load', handleScrollAnimations);
-        window.addEventListener('scroll', handleScrollAnimations);
         
         window.addEventListener('load', function() {
             console.log('Portfolio loaded successfully!');
@@ -385,3 +385,43 @@
             console.log('   - Always visible, no hiding');
             console.log('   - Grows larger on hover');
         });
+
+
+// STARS FOLLOW THEME
+themeToggle.addEventListener('click', () => { starC = document.documentElement.classList.contains('light-mode') ? 0 : 255; });
+
+// SCROLL PROGRESS
+window.addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    document.getElementById('progress').style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+});
+
+// PROJECT DETAILS MODAL (edit the text and add demo / repo links here)
+const projects = [
+    { title: 'Smart Medicine Dispenser', desc: 'IoT device for elderly care using Arduino and real-time clocking with mobile notifications.',
+      problem: 'Elderly people can forget or mix up when to take their medicine.', build: 'An Arduino with an RTC module that releases medicine on schedule and sends a phone notification.', learned: 'Working with timers, sensors and reliable hardware-to-phone communication.', demo: '', repo: '' },
+    { title: 'Inventory System v2', desc: 'Automated asset tracking with barcode scanning for small-scale business enterprises.',
+      problem: 'Small businesses lose time and stock tracking items by hand.', build: 'A web app with a MySQL database and barcode scanning to record and look up assets.', learned: 'Designing database tables and building a clear, fast interface for daily use.', demo: '', repo: '' },
+    { title: 'Weather Monitoring System', desc: 'Real-time weather tracking with IoT sensors and a data visualization dashboard.',
+      problem: 'Weather readings are hard to follow when they are not shown live in one place.', build: 'IoT sensors stream readings to a dashboard with live charts.', learned: 'Handling real-time data and presenting it clearly with charts.', demo: '', repo: '' }
+];
+const modal = document.getElementById('projectModal');
+let lastCard = null;
+function openProject(i, card) {
+    const p = projects[i]; lastCard = card;
+    document.getElementById('mTitle').textContent = p.title;
+    document.getElementById('mDesc').textContent = p.desc;
+    document.getElementById('mList').innerHTML = [['Problem', p.problem], ['What I built', p.build], ['What I learned', p.learned]].map(r => '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>').join('');
+    document.getElementById('mLinks').innerHTML = (p.demo ? '<a class="btn" href="' + p.demo + '" target="_blank" rel="noopener">Live demo</a>' : '') + (p.repo ? '<a class="btn ghost" href="' + p.repo + '" target="_blank" rel="noopener">GitHub</a>' : '');
+    modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
+    document.getElementById('modalClose').focus();
+}
+function closeProject() { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); if (lastCard) lastCard.focus(); }
+document.querySelectorAll('.project-card').forEach(card => {
+    const open = () => openProject(+card.dataset.project, card);
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+});
+document.getElementById('modalClose').addEventListener('click', closeProject);
+modal.addEventListener('click', e => { if (e.target === modal) closeProject(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeProject(); });
